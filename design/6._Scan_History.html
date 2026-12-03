@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URLGuard — Scan History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e49c5fe6c880399===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1220',
+        'on-surface': '#F4F7FB',
+        'surface-container-low': '#111C2E',
+        'surface-container': '#162338',
+        'surface-container-high': '#1D2D47',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#2A3C58',
+        'outline-variant': '#1C2A42',
+        'primary': '#20D69B',
+        'on-primary': '#002114',
+        'primary-container': '#0E3631',
+        'on-primary-container': '#5BFDBF',
+        'warning': '#FFB547',
+        'on-warning': '#2E1600',
+        'warning-container': '#3B280E',
+        'on-warning-container': '#FFDCC1',
+        'danger': '#FF5263',
+        'on-danger': '#2B0007',
+        'danger-container': '#3E1522',
+        'on-danger-container': '#FFB4AB',
+        'neutral-badge': '#24344D',
+        'on-neutral-badge': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'shield-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'shield-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'shield-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col">
+    <!-- Top Header (shared shell) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Scan History</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Local scan log &amp; verdicts</span>
+        </div>
+      </div>
+
+      <button type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-danger font-label text-label-sm hover:bg-danger-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+        <span data-design-text-token="label-sm">Clear</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-md">
+      <!-- Search & Date Filter -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="relative flex-1 flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search scan history" placeholder="Search domain or URL..." class="w-full rounded-md bg-surface-container-low border border-outline pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+        <button type="button" aria-label="Filter by date" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container border border-outline text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+        </button>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">All</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm shrink-0">Safe</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm shrink-0">Suspicious</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm shrink-0">Dangerous</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm shrink-0">Unknown</button>
+      </div>
+
+      <!-- History List -->
+      <ul class="flex flex-col gap-gutter-sm">
+        <li class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container border border-outline-variant p-gutter-md">
+          <div class="min-w-0 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">accounts.google.com/signin</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 10:28 AM · Score 8/100</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">SAFE</span>
+            <button type="button" aria-label="Delete record" class="p-1 text-on-surface-variant hover:text-danger">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container border border-outline-variant p-gutter-md">
+          <div class="min-w-0 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">paypal-verify-login.co/auth</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 09:14 AM · Score 92/100</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">DANGEROUS</span>
+            <button type="button" aria-label="Delete record" class="p-1 text-on-surface-variant hover:text-danger">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container border border-outline-variant p-gutter-md">
+          <div class="min-w-0 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">bit.ly/3xK9mQ2</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yesterday, 6:42 PM · Score 46/100</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">SUSPICIOUS</span>
+            <button type="button" aria-label="Delete record" class="p-1 text-on-surface-variant hover:text-danger">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container border border-outline-variant p-gutter-md">
+          <div class="min-w-0 flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">portal-internal-sync.org</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 1, 3:15 PM · Timeout</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-neutral-badge text-on-neutral-badge font-label text-label-sm">UNKNOWN</span>
+            <button type="button" aria-label="Delete record" class="p-1 text-on-surface-variant hover:text-danger">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-container-low border-t border-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 gap-gutter-xs">
+        <li>
+          <a href="../dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../scanner/UrlScanner.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">radar</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Scanner</span>
+          </a>
+        </li>
+        <li>
+          <a href="../history/ScanHistory.html" aria-current="page" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/Settings.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+
+</body></html>

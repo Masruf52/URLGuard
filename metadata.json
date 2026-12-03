@@ -1,0 +1,6 @@
+{
+  "name": "URLGuard",
+  "description": "Mobile URL security scanner, QR link inspector, redirect analyzer, and threat history tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

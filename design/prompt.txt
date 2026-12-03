@@ -1,0 +1,1 @@
+URLGuard You can hotlink images from the html

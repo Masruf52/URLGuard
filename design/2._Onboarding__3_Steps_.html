@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URLGuard — Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e49c5fe6c880399===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1220',
+        'on-surface': '#F4F7FB',
+        'surface-container-low': '#111C2E',
+        'surface-container': '#162338',
+        'surface-container-high': '#1D2D47',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#2A3C58',
+        'outline-variant': '#1C2A42',
+        'primary': '#20D69B',
+        'on-primary': '#002114',
+        'primary-container': '#0E3631',
+        'on-primary-container': '#5BFDBF',
+        'warning': '#FFB547',
+        'on-warning': '#2E1600',
+        'warning-container': '#3B280E',
+        'on-warning-container': '#FFDCC1',
+        'danger': '#FF5263',
+        'on-danger': '#2B0007',
+        'danger-container': '#3E1522',
+        'on-danger-container': '#FFB4AB',
+        'neutral-badge': '#24344D',
+        'on-neutral-badge': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'shield-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'shield-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'shield-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col justify-between px-page-margin py-gutter-xl">
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">URLGuard</span>
+      </div>
+      <button id="skip-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant font-label text-label-lg hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Skip</span>
+      </button>
+    </header>
+
+    <section class="flex flex-col items-center text-center gap-gutter-xl my-auto py-gutter-xl">
+      <!-- Step 1 -->
+      <div id="step-1" class="flex flex-col items-center gap-gutter-xl w-full">
+        <div class="w-40 h-40 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center">
+          <div class="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_link</span>
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-md max-w-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Protect Every Link
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Check website links for potential threats before visiting.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step-2" class="hidden flex-col items-center gap-gutter-xl w-full">
+        <div class="w-40 h-40 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center">
+          <div class="w-24 h-24 rounded-full bg-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-warning text-[48px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radar</span>
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-md max-w-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Detect Online Threats
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Identify phishing, malware, and suspicious websites.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="step-3" class="hidden flex-col items-center gap-gutter-xl w-full">
+        <div class="w-40 h-40 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center">
+          <div class="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-md max-w-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+            Browse With Confidence
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Make smarter decisions before opening website links.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-center gap-gutter-sm" role="tablist" aria-label="Onboarding steps">
+        <button type="button" data-dot="1" aria-label="Step 1" class="w-7 h-2 rounded-full bg-primary transition-colors duration-state-change"></button>
+        <button type="button" data-dot="2" aria-label="Step 2" class="w-2 h-2 rounded-full bg-surface-container-high transition-colors duration-state-change"></button>
+        <button type="button" data-dot="3" aria-label="Step 3" class="w-2 h-2 rounded-full bg-surface-container-high transition-colors duration-state-change"></button>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <button id="next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span id="next-label" data-design-text-token="label-lg">Next</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var current = 1;
+      var total = 3;
+      var nextBtn = document.getElementById('next-btn');
+      var skipBtn = document.getElementById('skip-btn');
+      var nextLabel = document.getElementById('next-label');
+      var dots = document.querySelectorAll('[data-dot]');
+
+      function renderStep(step) {
+        current = step;
+        for (var i = 1; i <= total; i++) {
+          var el = document.getElementById('step-' + i);
+          if (i === step) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        }
+        dots.forEach(function (dot) {
+          var idx = Number(dot.getAttribute('data-dot'));
+          if (idx === step) {
+            dot.classList.remove('w-2', 'bg-surface-container-high');
+            dot.classList.add('w-7', 'bg-primary');
+          } else {
+            dot.classList.remove('w-7', 'bg-primary');
+            dot.classList.add('w-2', 'bg-surface-container-high');
+          }
+        });
+        nextLabel.textContent = step === total ? 'Get Started' : 'Next';
+        if (step === total) {
+          skipBtn.classList.add('invisible');
+        } else {
+          skipBtn.classList.remove('invisible');
+        }
+      }
+
+      nextBtn.addEventListener('click', function () {
+        if (current < total) {
+          renderStep(current + 1);
+        } else {
+          renderStep(1);
+        }
+      });
+
+      skipBtn.addEventListener('click', function () {
+        renderStep(3);
+      });
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          renderStep(Number(dot.getAttribute('data-dot')));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

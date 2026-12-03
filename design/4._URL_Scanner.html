@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URLGuard — URL Scanner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e49c5fe6c880399===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1220',
+        'on-surface': '#F4F7FB',
+        'surface-container-low': '#111C2E',
+        'surface-container': '#162338',
+        'surface-container-high': '#1D2D47',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#2A3C58',
+        'outline-variant': '#1C2A42',
+        'primary': '#20D69B',
+        'on-primary': '#002114',
+        'primary-container': '#0E3631',
+        'on-primary-container': '#5BFDBF',
+        'warning': '#FFB547',
+        'on-warning': '#2E1600',
+        'warning-container': '#3B280E',
+        'on-warning-container': '#FFDCC1',
+        'danger': '#FF5263',
+        'on-danger': '#2B0007',
+        'danger-container': '#3E1522',
+        'on-danger-container': '#FFB4AB',
+        'neutral-badge': '#24344D',
+        'on-neutral-badge': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'shield-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'shield-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'shield-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes scanPulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.16); opacity: 0.1; }
+    }
+    .animate-scan-ring {
+      animation: scanPulse 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col">
+    <!-- Top Header (shared shell) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">URL Scanner</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Manual &amp; shared link analysis</span>
+        </div>
+      </div>
+
+      <button id="toggle-scan-view" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">Preview Scanning</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+      <!-- Idle / Input State -->
+      <div id="scanner-input-view" class="flex flex-col gap-gutter-lg">
+        <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Website URL</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">link</span>
+              <input id="scanner-url-input" type="url" value="https://account-verify-portal.net/session?token=4819" placeholder="https://example.org/path" class="w-full rounded-md bg-surface-container-low border border-outline pl-10 pr-10 py-gutter-md font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button id="clear-btn" type="button" aria-label="Clear URL" class="absolute right-2.5 p-1 rounded-full text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="paste-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded-md bg-surface-container-high border border-outline text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_paste</span>
+              <span data-design-text-token="label-lg">Paste</span>
+            </button>
+            <button id="start-scan-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span data-design-text-token="label-lg">Scan URL</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Supported URL Info -->
+        <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">info</span>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">What URLGuard Checks</h2>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Supports HTTP/HTTPS links, shortened URLs, IP-based hosts, and IDN homographs. Checks Google Web Risk, VirusTotal, SSL certificates, and server-side redirect chains.
+          </p>
+        </article>
+
+        <!-- Recent Scans -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Scans</h2>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container border border-outline-variant p-gutter-md">
+              <div class="min-w-0 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">stripe.com/checkout</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">18 mins ago · SSL Valid</span>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">SAFE</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-md rounded-md bg-surface-container border border-outline-variant p-gutter-md">
+              <div class="min-w-0 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">185.220.101.45/login</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 hr ago · Direct IP Host</span>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">SUSPICIOUS</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Active Scanning State -->
+      <div id="scanner-active-view" class="hidden flex-col items-center justify-center text-center gap-gutter-xl py-10">
+        <div class="relative flex items-center justify-center w-36 h-36">
+          <div class="absolute inset-0 rounded-full border-2 border-primary animate-scan-ring"></div>
+          <div class="w-24 h-24 rounded-full bg-primary-container border border-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-[44px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">security</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs max-w-xs">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Inspecting URL...</h2>
+          <p class="font-mono text-mono-sm text-on-surface-variant break-all" data-design-text-token="mono-sm">
+            https://account-verify-portal.net/session
+          </p>
+        </div>
+
+        <div class="w-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md text-left">
+          <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+            <div class="w-2/3 h-full rounded-full bg-primary"></div>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center justify-between text-body-sm">
+              <span class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">check_circle</span>
+                URL Normalization &amp; Structure
+              </span>
+              <span class="font-label text-label-sm text-primary">Done</span>
+            </li>
+            <li class="flex items-center justify-between text-body-sm">
+              <span class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">sync</span>
+                Checking Threat Intelligence
+              </span>
+              <span class="font-label text-label-sm text-primary">Running</span>
+            </li>
+            <li class="flex items-center justify-between text-body-sm">
+              <span class="flex items-center gap-gutter-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden="true">hourglass_empty</span>
+                Analyzing Redirect Chain
+              </span>
+              <span class="font-label text-label-sm text-on-surface-variant">Queued</span>
+            </li>
+          </ul>
+        </div>
+
+        <button id="cancel-scan-btn" type="button" class="px-gutter-xl py-gutter-md rounded-md bg-surface-container-high border border-outline text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancel Scan</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-surface-container-low border-t border-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 gap-gutter-xs">
+        <li>
+          <a href="../dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../scanner/UrlScanner.html" aria-current="page" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radar</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Scanner</span>
+          </a>
+        </li>
+        <li>
+          <a href="../history/ScanHistory.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+          </a>
+        </li>
+        <li>
+          <a href="../settings/Settings.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var inputView = document.getElementById('scanner-input-view');
+      var activeView = document.getElementById('scanner-active-view');
+      var toggleBtn = document.getElementById('toggle-scan-view');
+      var startBtn = document.getElementById('start-scan-btn');
+      var cancelBtn = document.getElementById('cancel-scan-btn');
+      var clearBtn = document.getElementById('clear-btn');
+      var pasteBtn = document.getElementById('paste-btn');
+      var urlInput = document.getElementById('scanner-url-input');
+
+      function showScanning(show) {
+        if (show) {
+          inputView.classList.add('hidden');
+          activeView.classList.remove('hidden');
+          activeView.classList.add('flex');
+        } else {
+          activeView.classList.add('hidden');
+          activeView.classList.remove('flex');
+          inputView.classList.remove('hidden');
+        }
+      }
+
+      startBtn.addEventListener('click', function () { showScanning(true); });
+      cancelBtn.addEventListener('click', function () { showScanning(false); });
+      toggleBtn.addEventListener('click', function () {
+        showScanning(activeView.classList.contains('hidden'));
+      });
+      clearBtn.addEventListener('click', function () { urlInput.value = ''; urlInput.focus(); });
+      pasteBtn.addEventListener('click', function () { urlInput.value = 'https://login-microsoft-secure.co/auth'; });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URLGuard — Scan Result</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e49c5fe6c880399===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1220',
+        'on-surface': '#F4F7FB',
+        'surface-container-low': '#111C2E',
+        'surface-container': '#162338',
+        'surface-container-high': '#1D2D47',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#2A3C58',
+        'outline-variant': '#1C2A42',
+        'primary': '#20D69B',
+        'on-primary': '#002114',
+        'primary-container': '#0E3631',
+        'on-primary-container': '#5BFDBF',
+        'warning': '#FFB547',
+        'on-warning': '#2E1600',
+        'warning-container': '#3B280E',
+        'on-warning-container': '#FFDCC1',
+        'danger': '#FF5263',
+        'on-danger': '#2B0007',
+        'danger-container': '#3E1522',
+        'on-danger-container': '#FFB4AB',
+        'neutral-badge': '#24344D',
+        'on-neutral-badge': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'shield-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'shield-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'shield-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col">
+    <!-- Contextual Back Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../scanner/UrlScanner.html" aria-label="Back to scanner" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Security Report</h1>
+      </div>
+      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 3, 2026</span>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Interactive State Switcher -->
+      <div class="grid grid-cols-4 gap-gutter-xs p-1 rounded-md bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Result states">
+        <button type="button" data-state-tab="safe" class="py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">SAFE</button>
+        <button type="button" data-state-tab="suspicious" class="py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-sm">SUSPICIOUS</button>
+        <button type="button" data-state-tab="dangerous" class="py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-sm">DANGEROUS</button>
+        <button type="button" data-state-tab="unknown" class="py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-sm">UNKNOWN</button>
+      </div>
+
+      <!-- STATE: SAFE -->
+      <section id="panel-safe" class="flex flex-col gap-gutter-lg">
+        <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">SAFE · LOW RISK</span>
+            <h2 class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">Risk Score: 8 / 100</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              No known phishing or malware threats detected by available checks. Stay cautious with sensitive credentials.
+            </p>
+          </div>
+        </article>
+        <button type="button" class="w-full py-gutter-md px-gutter-xl rounded-md bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Continue to Website</span>
+        </button>
+      </section>
+
+      <!-- STATE: SUSPICIOUS -->
+      <section id="panel-suspicious" class="hidden flex-col gap-gutter-lg">
+        <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-warning text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">SUSPICIOUS · MODERATE RISK</span>
+            <h2 class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">Risk Score: 46 / 100</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Shortened URL masks final destination and redirects through two unverified tracking hops.
+            </p>
+          </div>
+        </article>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full py-gutter-md px-gutter-xl rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Return to Safety</span>
+          </button>
+          <button type="button" class="w-full py-gutter-md px-gutter-xl rounded-md bg-surface-container-high border border-outline text-warning font-label text-label-lg">
+            <span data-design-text-token="label-lg">Continue Anyway (Proceed with Caution)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE: DANGEROUS -->
+      <section id="panel-dangerous" class="hidden flex-col gap-gutter-lg">
+        <article class="rounded-lg bg-surface-container border border-danger p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-danger-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-danger text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">gpp_bad</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">DANGEROUS · CRITICAL RISK</span>
+            <h2 class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">Risk Score: 92 / 100</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Confirmed credential-harvesting phishing threat flagged by Google Web Risk and VirusTotal. Blocked by default.
+            </p>
+          </div>
+        </article>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full py-gutter-md px-gutter-xl rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Return to Safety</span>
+          </button>
+          <button type="button" disabled class="w-full py-gutter-md px-gutter-xl rounded-md bg-danger-container text-on-danger-container opacity-80 font-label text-label-lg">
+            <span data-design-text-token="label-lg">Website Blocked by URLGuard</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STATE: UNKNOWN -->
+      <section id="panel-unknown" class="hidden flex-col gap-gutter-lg">
+        <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-neutral-badge flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-neutral-badge text-[36px]" aria-hidden="true">help</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-neutral-badge text-on-neutral-badge font-label text-label-sm" data-design-text-token="label-sm">UNKNOWN · INCOMPLETE</span>
+            <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Verification Unavailable</h2>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Threat intelligence timeout prevented full reputation and redirect checks. Do not assume this link is safe.
+            </p>
+          </div>
+        </article>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full py-gutter-md px-gutter-xl rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Retry Scan</span>
+          </button>
+          <button type="button" class="w-full py-gutter-md px-gutter-xl rounded-md bg-surface-container-high border border-outline text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Return to Safety</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Shared URL & Check Breakdown -->
+      <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">URL Details</h3>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ORIGINAL URL</span>
+            <span class="font-mono text-mono-sm text-on-surface break-all" data-design-text-token="mono-sm">https://accounts.google.com/signin</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">FINAL DESTINATION</span>
+            <span class="font-mono text-mono-sm text-on-surface break-all" data-design-text-token="mono-sm">https://accounts.google.com/v3/signin</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Providers</span>
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Google Web Risk · VirusTotal</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Individual Checks</h3>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">Phishing Intelligence</span>
+            <span class="font-label text-label-sm text-primary">Clean</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">Malware Detection</span>
+            <span class="font-label text-label-sm text-primary">Clean</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">HTTPS &amp; SSL Certificate</span>
+            <span class="font-label text-label-sm text-primary">Valid</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">Redirect Analysis</span>
+            <span class="font-label text-label-sm text-primary">Clean (1 hop)</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface">Domain Reputation</span>
+            <span class="font-label text-label-sm text-primary">Established</span>
+          </li>
+        </ul>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[data-state-tab]');
+      var states = ['safe', 'suspicious', 'dangerous', 'unknown'];
+      var activeStyles = {
+        safe: ['bg-primary-container', 'text-on-primary-container'],
+        suspicious: ['bg-warning-container', 'text-on-warning-container'],
+        dangerous: ['bg-danger-container', 'text-on-danger-container'],
+        unknown: ['bg-neutral-badge', 'text-on-neutral-badge']
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-state-tab');
+          states.forEach(function (s) {
+            var panel = document.getElementById('panel-' + s);
+            var btn = document.querySelector('[data-state-tab="' + s + '"]');
+            if (s === target) {
+              panel.classList.remove('hidden');
+              panel.classList.add('flex');
+              btn.classList.remove('text-on-surface-variant');
+              btn.classList.add(activeStyles[s][0], activeStyles[s][1]);
+            } else {
+              panel.classList.add('hidden');
+              panel.classList.remove('flex');
+              btn.classList.remove(activeStyles[s][0], activeStyles[s][1]);
+              btn.classList.add('text-on-surface-variant');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
