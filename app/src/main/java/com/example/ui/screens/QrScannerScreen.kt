@@ -51,28 +51,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.AltRoute
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.FlashlightOff
 import androidx.compose.material.icons.filled.FlashlightOn
-import androidx.compose.material.icons.filled.GppBad
-import androidx.compose.material.icons.filled.Https
-import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.VerifiedUser
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -99,7 +84,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -107,10 +91,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.data.model.UrlVerdict
 import com.example.ui.QrScannerUiState
 import com.example.ui.components.ContextualBackHeader
-import com.example.ui.components.VerdictBadge
-import com.example.ui.components.verdictAccentColor
-import com.example.ui.theme.UrlGuardMonoMedium
-import com.example.ui.theme.UrlGuardMonoSmall
+import com.example.ui.components.DomainPreviewCard
+import com.example.ui.components.InspectingDomainCard
+import com.example.ui.components.NonUrlPayloadCard
+import com.example.ui.components.QrErrorCard
+import com.example.ui.components.ScanningStatusCard
+import com.example.ui.components.evaluateThreatAssessment
+import com.example.ui.components.threatPaletteFor
 import com.example.ui.theme.UrlGuardTheme
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
@@ -284,11 +271,14 @@ fun QrScannerScreen(
           .padding(16.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-      // Camera Viewfinder
+      // Camera Viewfinder with Green/Yellow/Red threat border feedback
       val frameBorderColor =
         when (uiState) {
-          is QrScannerUiState.UrlPreview -> verdictAccentColor(uiState.record.verdict)
-          is QrScannerUiState.Inspecting -> MaterialTheme.colorScheme.primary
+          is QrScannerUiState.UrlPreview -> {
+            val spec = evaluateThreatAssessment(uiState.record.verdict, uiState.record.riskScore)
+            threatPaletteFor(spec.level).accent
+          }
+          is QrScannerUiState.Inspecting,
           is QrScannerUiState.TextPayload -> MaterialTheme.colorScheme.primary
           is QrScannerUiState.Error -> MaterialTheme.colorScheme.error
           is QrScannerUiState.Scanning -> MaterialTheme.colorScheme.outline
@@ -391,7 +381,7 @@ fun QrScannerScreen(
               Surface(
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
                 shape = CircleShape,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                border = BorderStroke(1.dp, frameBorderColor),
               ) {
                 Row(
                   modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -401,7 +391,7 @@ fun QrScannerScreen(
                   Icon(
                     imageVector = Icons.Filled.QrCodeScanner,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = frameBorderColor,
                     modifier = Modifier.size(16.dp),
                   )
                   Text(
@@ -420,7 +410,7 @@ fun QrScannerScreen(
             text =
               if (isScanningActive)
                 "Align a QR code inside the frame to inspect its domain automatically."
-              else "Preview paused. Review the domain details below or tap Scan Again.",
+              else "Preview paused. Review the threat assessment below or tap Scan Again.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -497,21 +487,12 @@ fun QrScannerScreen(
         }
       }
 
-      // Dynamic Bottom Card: Scanning -> Inspecting -> Domain Preview / Text / Error
       AnimatedContent(targetState = uiState, label = "qr_preview_state") { state ->
         when (state) {
-          is QrScannerUiState.Scanning -> {
-            ScanningStatusCard()
-          }
-
-          is QrScannerUiState.Inspecting -> {
-            InspectingDomainCard(
-              state = state,
-              onCancel = onResetScanner,
-            )
-          }
-
-          is QrScannerUiState.UrlPreview -> {
+          is QrScannerUiState.Scanning -> ScanningStatusCard()
+          is QrScannerUiState.Inspecting ->
+            InspectingDomainCard(state = state, onCancel = onResetScanner)
+          is QrScannerUiState.UrlPreview ->
             DomainPreviewCard(
               state = state,
               blockDangerousByDefault = blockDangerousByDefault,
@@ -526,9 +507,7 @@ fun QrScannerScreen(
               onOpenFullReport = { onOpenFullReport(state.record.id) },
               onScanAgain = onResetScanner,
             )
-          }
-
-          is QrScannerUiState.TextPayload -> {
+          is QrScannerUiState.TextPayload ->
             NonUrlPayloadCard(
               state = state,
               onCopyText = {
@@ -537,14 +516,8 @@ fun QrScannerScreen(
               },
               onScanAgain = onResetScanner,
             )
-          }
-
-          is QrScannerUiState.Error -> {
-            QrErrorCard(
-              message = state.message,
-              onResume = onResetScanner,
-            )
-          }
+          is QrScannerUiState.Error ->
+            QrErrorCard(message = state.message, onResume = onResetScanner)
         }
       }
 
@@ -555,574 +528,6 @@ fun QrScannerScreen(
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
       )
-    }
-  }
-}
-
-@Composable
-private fun ScanningStatusCard() {
-  Surface(
-    color = UrlGuardTheme.extendedColors.surfaceContainer,
-    shape = RoundedCornerShape(16.dp),
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    modifier = Modifier.fillMaxWidth().testTag("qr_scanning_status_card"),
-  ) {
-    Row(
-      modifier = Modifier.fillMaxWidth().padding(16.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-      Box(
-        modifier =
-          Modifier.size(44.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.primaryContainer),
-        contentAlignment = Alignment.Center,
-      ) {
-        Icon(
-          imageVector = Icons.Filled.QrCodeScanner,
-          contentDescription = null,
-          tint = MaterialTheme.colorScheme.primary,
-          modifier = Modifier.size(22.dp),
-        )
-      }
-      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
-          text = "Waiting for QR Code",
-          style = MaterialTheme.typography.titleMedium,
-          color = MaterialTheme.colorScheme.onSurface,
-        )
-        Text(
-          text =
-            "Detected links are automatically inspected for phishing, SSL, and redirects before opening.",
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-      }
-    }
-  }
-}
-
-@Composable
-private fun InspectingDomainCard(
-  state: QrScannerUiState.Inspecting,
-  onCancel: () -> Unit,
-) {
-  Surface(
-    color = UrlGuardTheme.extendedColors.surfaceContainer,
-    shape = RoundedCornerShape(16.dp),
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-    modifier = Modifier.fillMaxWidth().testTag("qr_inspecting_card"),
-  ) {
-    Column(
-      modifier = Modifier.fillMaxWidth().padding(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Row(
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-          CircularProgressIndicator(
-            modifier = Modifier.size(18.dp),
-            color = MaterialTheme.colorScheme.primary,
-            strokeWidth = 2.dp,
-          )
-          Text(
-            text = "INSPECTING DOMAIN...",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.primary,
-          )
-        }
-        Text(
-          text = state.sourceLabel,
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-      }
-
-      Text(
-        text = state.extractedDomain,
-        style = MaterialTheme.typography.headlineSmall,
-        color = MaterialTheme.colorScheme.onSurface,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-
-      Text(
-        text = state.rawUrl,
-        style = UrlGuardMonoSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-      )
-
-      LinearProgressIndicator(
-        color = MaterialTheme.colorScheme.primary,
-        trackColor = UrlGuardTheme.extendedColors.surfaceContainerHigh,
-        modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
-      )
-
-      OutlinedButton(
-        onClick = onCancel,
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("qr_cancel_inspect_button"),
-      ) {
-        Text("Cancel & Scan Again", style = MaterialTheme.typography.labelLarge)
-      }
-    }
-  }
-}
-
-@Composable
-private fun DomainPreviewCard(
-  state: QrScannerUiState.UrlPreview,
-  blockDangerousByDefault: Boolean,
-  onOpenLink: (String) -> Unit,
-  onRetry: () -> Unit,
-  onOpenFullReport: () -> Unit,
-  onScanAgain: () -> Unit,
-) {
-  val record = state.record
-  val accentColor = verdictAccentColor(record.verdict)
-  val borderStroke =
-    if (record.verdict == UrlVerdict.DANGEROUS) BorderStroke(1.5.dp, MaterialTheme.colorScheme.error)
-    else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-
-  Surface(
-    color = UrlGuardTheme.extendedColors.surfaceContainer,
-    shape = RoundedCornerShape(16.dp),
-    border = borderStroke,
-    modifier = Modifier.fillMaxWidth().testTag("qr_domain_preview_card"),
-  ) {
-    Column(
-      modifier = Modifier.fillMaxWidth().padding(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-      // Top status row: Verdict badge + Risk Score + Source
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Row(
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-          VerdictBadge(verdict = record.verdict)
-          Text(
-            text =
-              if (record.verdict == UrlVerdict.UNKNOWN) "Check Incomplete"
-              else "Risk ${record.riskScore}/100",
-            style = MaterialTheme.typography.labelSmall,
-            color = accentColor,
-          )
-        }
-        Text(
-          text = state.sourceLabel,
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-      }
-
-      // Domain Spotlight
-      Surface(
-        color = UrlGuardTheme.extendedColors.surfaceContainerLow,
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-      ) {
-        Column(
-          modifier = Modifier.fillMaxWidth().padding(12.dp),
-          verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-          Text(
-            text = "DESTINATION DOMAIN",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-          )
-          Text(
-            text = state.extractedDomain,
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.testTag("qr_preview_domain_text"),
-          )
-          Text(
-            text = record.originalUrl,
-            style = UrlGuardMonoSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.testTag("qr_extracted_url_text"),
-          )
-        }
-      }
-
-      // SSL & Redirect Target Breakdown
-      Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
-        val sslSecure = record.sslStatus.lowercase().contains("valid")
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-          ) {
-            Icon(
-              imageVector = if (sslSecure) Icons.Filled.Https else Icons.Filled.LockOpen,
-              contentDescription = null,
-              tint = if (sslSecure) MaterialTheme.colorScheme.primary else accentColor,
-              modifier = Modifier.size(16.dp),
-            )
-            Text(
-              text = "HTTPS & SSL",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
-          Text(
-            text = record.sslStatus,
-            style = MaterialTheme.typography.labelSmall,
-            color = if (sslSecure) MaterialTheme.colorScheme.primary else accentColor,
-          )
-        }
-
-        val hasRedirect =
-          state.finalDomain != state.extractedDomain || record.redirectHops > 0
-        val redirectText =
-          when {
-            record.verdict == UrlVerdict.UNKNOWN -> "Unavailable"
-            state.finalDomain != state.extractedDomain ->
-              "-> ${state.finalDomain} (${record.redirectHops} hops)"
-            record.redirectHops > 0 ->
-              "${state.finalDomain} (${record.redirectHops} hop${if (record.redirectHops == 1) "" else "s"})"
-            else -> "Direct · No redirects"
-          }
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-          ) {
-            Icon(
-              imageVector = Icons.Filled.AltRoute,
-              contentDescription = null,
-              tint =
-                if (hasRedirect && record.verdict != UrlVerdict.SAFE) accentColor
-                else MaterialTheme.colorScheme.primary,
-              modifier = Modifier.size(16.dp),
-            )
-            Text(
-              text = "Redirect Target",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
-          Text(
-            text = redirectText,
-            style = UrlGuardMonoSmall,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 8.dp).testTag("qr_preview_redirect_text"),
-          )
-        }
-      }
-
-      HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-      // Primary Action based on verdict
-      when (record.verdict) {
-        UrlVerdict.SAFE -> {
-          Button(
-            onClick = { onOpenLink(record.finalUrl) },
-            shape = RoundedCornerShape(12.dp),
-            colors =
-              ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-              ),
-            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("qr_open_link_button"),
-          ) {
-            Icon(
-              imageVector = Icons.Filled.VerifiedUser,
-              contentDescription = null,
-              modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Open Website", style = MaterialTheme.typography.labelLarge)
-          }
-        }
-
-        UrlVerdict.SUSPICIOUS -> {
-          Button(
-            onClick = { onOpenLink(record.finalUrl) },
-            shape = RoundedCornerShape(12.dp),
-            colors =
-              ButtonDefaults.buttonColors(
-                containerColor = UrlGuardTheme.extendedColors.warningContainer,
-                contentColor = UrlGuardTheme.extendedColors.onWarningContainer,
-              ),
-            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("qr_caution_open_button"),
-          ) {
-            Icon(
-              imageVector = Icons.Filled.Warning,
-              contentDescription = null,
-              modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Open with Caution", style = MaterialTheme.typography.labelLarge)
-          }
-        }
-
-        UrlVerdict.DANGEROUS -> {
-          Button(
-            onClick = { if (!blockDangerousByDefault) onOpenLink(record.finalUrl) },
-            enabled = !blockDangerousByDefault,
-            shape = RoundedCornerShape(12.dp),
-            colors =
-              ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.errorContainer,
-                contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                disabledContainerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.8f),
-                disabledContentColor = MaterialTheme.colorScheme.onErrorContainer,
-              ),
-            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("qr_blocked_button"),
-          ) {
-            Icon(
-              imageVector = Icons.Filled.GppBad,
-              contentDescription = null,
-              modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-              text =
-                if (blockDangerousByDefault) "Blocked by URLGuard"
-                else "Open Anyway (High Risk)",
-              style = MaterialTheme.typography.labelLarge,
-            )
-          }
-        }
-
-        UrlVerdict.UNKNOWN -> {
-          Button(
-            onClick = onRetry,
-            shape = RoundedCornerShape(12.dp),
-            colors =
-              ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-              ),
-            modifier = Modifier.fillMaxWidth().height(48.dp).testTag("qr_retry_inspect_button"),
-          ) {
-            Icon(
-              imageVector = Icons.Filled.Refresh,
-              contentDescription = null,
-              modifier = Modifier.size(18.dp),
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Retry Domain Check", style = MaterialTheme.typography.labelLarge)
-          }
-        }
-      }
-
-      // Secondary row: Full Report + Scan Again
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
-        OutlinedButton(
-          onClick = onOpenFullReport,
-          shape = RoundedCornerShape(12.dp),
-          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-          colors =
-            ButtonDefaults.outlinedButtonColors(
-              containerColor = UrlGuardTheme.extendedColors.surfaceContainerHigh,
-              contentColor = MaterialTheme.colorScheme.onSurface,
-            ),
-          modifier = Modifier.weight(1f).height(48.dp).testTag("qr_full_report_button"),
-        ) {
-          Icon(
-            imageVector = Icons.Filled.Shield,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-          )
-          Spacer(modifier = Modifier.width(6.dp))
-          Text("Full Report", style = MaterialTheme.typography.labelLarge)
-        }
-
-        OutlinedButton(
-          onClick = onScanAgain,
-          shape = RoundedCornerShape(12.dp),
-          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-          colors =
-            ButtonDefaults.outlinedButtonColors(
-              containerColor = UrlGuardTheme.extendedColors.surfaceContainerLow,
-              contentColor = MaterialTheme.colorScheme.primary,
-            ),
-          modifier = Modifier.weight(1f).height(48.dp).testTag("qr_scan_again_button"),
-        ) {
-          Icon(
-            imageVector = Icons.Filled.Refresh,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-          )
-          Spacer(modifier = Modifier.width(6.dp))
-          Text("Scan Again", style = MaterialTheme.typography.labelLarge)
-        }
-      }
-    }
-  }
-}
-
-@Composable
-private fun NonUrlPayloadCard(
-  state: QrScannerUiState.TextPayload,
-  onCopyText: () -> Unit,
-  onScanAgain: () -> Unit,
-) {
-  Surface(
-    color = UrlGuardTheme.extendedColors.surfaceContainer,
-    shape = RoundedCornerShape(16.dp),
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    modifier = Modifier.fillMaxWidth().testTag("qr_text_payload_card"),
-  ) {
-    Column(
-      modifier = Modifier.fillMaxWidth().padding(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Surface(
-          color = UrlGuardTheme.extendedColors.neutralBadge,
-          shape = CircleShape,
-        ) {
-          Text(
-            text = state.typeLabel.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            color = UrlGuardTheme.extendedColors.onNeutralBadge,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-          )
-        }
-        Text(
-          text = state.sourceLabel,
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-      }
-
-      Text(
-        text = "Non-URL QR Payload",
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurface,
-      )
-
-      Surface(
-        color = UrlGuardTheme.extendedColors.surfaceContainerLow,
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-      ) {
-        Text(
-          text = state.content,
-          style = UrlGuardMonoMedium,
-          color = MaterialTheme.colorScheme.onSurface,
-          modifier = Modifier.padding(12.dp).testTag("qr_text_payload_content"),
-        )
-      }
-
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-      ) {
-        Button(
-          onClick = onCopyText,
-          shape = RoundedCornerShape(12.dp),
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = MaterialTheme.colorScheme.primary,
-              contentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
-          modifier = Modifier.weight(1f).height(48.dp).testTag("qr_copy_text_button"),
-        ) {
-          Icon(
-            imageVector = Icons.Filled.ContentCopy,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-          )
-          Spacer(modifier = Modifier.width(6.dp))
-          Text("Copy Text", style = MaterialTheme.typography.labelLarge)
-        }
-
-        OutlinedButton(
-          onClick = onScanAgain,
-          shape = RoundedCornerShape(12.dp),
-          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-          modifier = Modifier.weight(1f).height(48.dp).testTag("qr_scan_again_button"),
-        ) {
-          Icon(
-            imageVector = Icons.Filled.Refresh,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-          )
-          Spacer(modifier = Modifier.width(6.dp))
-          Text("Scan Again", style = MaterialTheme.typography.labelLarge)
-        }
-      }
-    }
-  }
-}
-
-@Composable
-private fun QrErrorCard(
-  message: String,
-  onResume: () -> Unit,
-) {
-  Surface(
-    color = UrlGuardTheme.extendedColors.surfaceContainer,
-    shape = RoundedCornerShape(16.dp),
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
-    modifier = Modifier.fillMaxWidth().testTag("qr_error_card"),
-  ) {
-    Column(
-      modifier = Modifier.fillMaxWidth().padding(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-      Text(
-        text = message,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onErrorContainer,
-      )
-      Button(
-        onClick = onResume,
-        shape = RoundedCornerShape(12.dp),
-        colors =
-          ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
-          ),
-        modifier = Modifier.fillMaxWidth().height(48.dp).testTag("qr_resume_button"),
-      ) {
-        Text("Resume Scanning", style = MaterialTheme.typography.labelLarge)
-      }
     }
   }
 }
@@ -1163,19 +568,15 @@ private fun CornerBrackets() {
     val w = size.width
     val h = size.height
 
-    // Top-left
     drawLine(strokeColor, Offset(0f, 0f), Offset(cornerLen, 0f), strokeWidth = strokePx)
     drawLine(strokeColor, Offset(0f, 0f), Offset(0f, cornerLen), strokeWidth = strokePx)
 
-    // Top-right
     drawLine(strokeColor, Offset(w - cornerLen, 0f), Offset(w, 0f), strokeWidth = strokePx)
     drawLine(strokeColor, Offset(w, 0f), Offset(w, cornerLen), strokeWidth = strokePx)
 
-    // Bottom-left
     drawLine(strokeColor, Offset(0f, h - cornerLen), Offset(0f, h), strokeWidth = strokePx)
     drawLine(strokeColor, Offset(0f, h), Offset(cornerLen, h), strokeWidth = strokePx)
 
-    // Bottom-right
     drawLine(strokeColor, Offset(w - cornerLen, h), Offset(w, h), strokeWidth = strokePx)
     drawLine(strokeColor, Offset(w, h - cornerLen), Offset(w, h), strokeWidth = strokePx)
   }
@@ -1213,19 +614,9 @@ private fun decodeQrFromImageProxy(
     }
 
   val source =
-    PlanarYUVLuminanceSource(
-      yData,
-      width,
-      height,
-      0,
-      0,
-      width,
-      height,
-      false,
-    )
+    PlanarYUVLuminanceSource(yData, width, height, 0, 0, width, height, false)
   return runCatching {
-      val result = reader.decodeWithState(BinaryBitmap(HybridBinarizer(source)))
-      result.text
+      reader.decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
     }
     .also { reader.reset() }
     .getOrNull()

@@ -38,3 +38,22 @@ data class ScanProgressState(
   val currentStage: ScanStage,
   val progressFraction: Float,
 )
+
+enum class RedirectTerminationReason {
+  NONE,
+  FINAL_RESPONSE,
+  LOOP_DETECTED,
+  MAX_HOPS_REACHED,
+  NETWORK_ERROR,
+}
+
+data class RedirectHop(
+  val step: Int,
+  val url: String,
+  val host: String,
+  val httpStatus: Int,
+  val method: String,
+  val usedGetFallback: Boolean = false,
+  val tlsVersion: String? = null,
+  val terminationReason: RedirectTerminationReason = RedirectTerminationReason.NONE,
+)

@@ -2,6 +2,7 @@ package com.example.data.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.example.data.model.RedirectHop
 import com.example.data.model.ThreatCategory
 import com.example.data.model.UrlVerdict
 
@@ -22,6 +23,7 @@ data class ScanRecordEntity(
   val reputationStatus: String,
   val threatCategory: ThreatCategory,
   val redirectHops: Int,
+  val redirectChain: List<RedirectHop> = emptyList(),
   val timestampMillis: Long,
   val source: String = "MANUAL",
 )

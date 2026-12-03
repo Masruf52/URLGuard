@@ -6,13 +6,15 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.data.model.RedirectHop
+import com.example.data.model.RedirectTerminationReason
 import com.example.data.model.ThreatCategory
 import com.example.data.model.UrlVerdict
 import java.util.concurrent.Executors
 
 @Database(
   entities = [ScanRecordEntity::class, TrustedDomainEntity::class],
-  version = 1,
+  version = 2,
   exportSchema = false,
 )
 @TypeConverters(Converters::class)
@@ -31,6 +33,7 @@ abstract class UrlGuardDatabase : RoomDatabase() {
                 UrlGuardDatabase::class.java,
                 "urlguard_database",
               )
+              .fallbackToDestructiveMigration(true)
               .addCallback(SeedCallback())
               .build()
               .also { INSTANCE = it }
@@ -64,6 +67,26 @@ abstract class UrlGuardDatabase : RoomDatabase() {
                   reputationStatus = "Established",
                   threatCategory = ThreatCategory.NONE,
                   redirectHops = 1,
+                  redirectChain =
+                    listOf(
+                      RedirectHop(
+                        step = 1,
+                        url = "https://accounts.google.com/signin",
+                        host = "accounts.google.com",
+                        httpStatus = 302,
+                        method = "HEAD",
+                        tlsVersion = "TLS 1.3",
+                      ),
+                      RedirectHop(
+                        step = 2,
+                        url = "https://accounts.google.com/v3/signin",
+                        host = "accounts.google.com",
+                        httpStatus = 200,
+                        method = "HEAD",
+                        tlsVersion = "TLS 1.3",
+                        terminationReason = RedirectTerminationReason.FINAL_RESPONSE,
+                      ),
+                    ),
                   timestampMillis = now - 25 * 60_000L,
                   source = "MANUAL",
                 ),
@@ -83,6 +106,31 @@ abstract class UrlGuardDatabase : RoomDatabase() {
                   reputationStatus = "Newly Registered",
                   threatCategory = ThreatCategory.PHISHING,
                   redirectHops = 2,
+                  redirectChain =
+                    listOf(
+                      RedirectHop(
+                        step = 1,
+                        url = "https://paypal-verify-login.co/auth",
+                        host = "paypal-verify-login.co",
+                        httpStatus = 302,
+                        method = "HEAD",
+                      ),
+                      RedirectHop(
+                        step = 2,
+                        url = "https://paypal-verify-login.co/step-2",
+                        host = "paypal-verify-login.co",
+                        httpStatus = 302,
+                        method = "HEAD",
+                      ),
+                      RedirectHop(
+                        step = 3,
+                        url = "https://paypal-verify-login.co/auth/session",
+                        host = "paypal-verify-login.co",
+                        httpStatus = 200,
+                        method = "HEAD",
+                        terminationReason = RedirectTerminationReason.FINAL_RESPONSE,
+                      ),
+                    ),
                   timestampMillis = now - 2 * hour,
                   source = "SHARE_INTENT",
                 ),
@@ -102,6 +150,43 @@ abstract class UrlGuardDatabase : RoomDatabase() {
                   reputationStatus = "Moderate Risk",
                   threatCategory = ThreatCategory.SUSPICIOUS_REDIRECT,
                   redirectHops = 3,
+                  redirectChain =
+                    listOf(
+                      RedirectHop(
+                        step = 1,
+                        url = "https://bit.ly/3xK9mQ2",
+                        host = "bit.ly",
+                        httpStatus = 301,
+                        method = "HEAD",
+                        tlsVersion = "TLS 1.3",
+                      ),
+                      RedirectHop(
+                        step = 2,
+                        url = "https://click-metrics.example.net/r/3xK9mQ2",
+                        host = "click-metrics.example.net",
+                        httpStatus = 302,
+                        method = "GET",
+                        usedGetFallback = true,
+                        tlsVersion = "TLS 1.3",
+                      ),
+                      RedirectHop(
+                        step = 3,
+                        url = "https://edge-router.promo-tracker-hub.net/go",
+                        host = "edge-router.promo-tracker-hub.net",
+                        httpStatus = 307,
+                        method = "HEAD",
+                        tlsVersion = "TLS 1.3",
+                      ),
+                      RedirectHop(
+                        step = 4,
+                        url = "https://promo-tracker-hub.net/landing?ref=3xK9mQ2",
+                        host = "promo-tracker-hub.net",
+                        httpStatus = 200,
+                        method = "HEAD",
+                        tlsVersion = "TLS 1.3",
+                        terminationReason = RedirectTerminationReason.FINAL_RESPONSE,
+                      ),
+                    ),
                   timestampMillis = now - day - 2 * hour,
                   source = "QR_CODE",
                 ),

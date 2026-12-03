@@ -48,7 +48,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.data.local.ScanRecordEntity
 import com.example.data.model.UrlVerdict
+import com.example.data.scanner.QrPayloadParser
 import com.example.ui.components.ContextualBackHeader
+import com.example.ui.components.ExpandableRedirectChainCard
 import com.example.ui.components.VerdictBadge
 import com.example.ui.components.formatShortDate
 import com.example.ui.theme.UrlGuardMonoSmall
@@ -395,18 +397,15 @@ fun ScanResultScreen(
                 color = MaterialTheme.colorScheme.onSurface,
               )
             }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-              Text(
-                text = "FINAL DESTINATION",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-              )
-              Text(
-                text = record.finalUrl,
-                style = UrlGuardMonoSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-              )
-            }
+            ExpandableRedirectChainCard(
+              originalUrl = record.originalUrl,
+              finalUrl = record.finalUrl,
+              finalDomain = QrPayloadParser.extractHost(record.finalUrl),
+              redirectHops = record.redirectHops,
+              redirectStatus = record.redirectStatus,
+              redirectChain = record.redirectChain,
+              verdict = record.verdict,
+            )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Row(
               modifier = Modifier.fillMaxWidth(),
